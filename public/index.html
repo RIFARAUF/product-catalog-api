@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Catalog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Product Catalog</h1>
+    <p>Browse your inventory in a cute pastel aesthetic ✨</p>
+  </header>
+
+  <button id="loadBtn" class="btn">Load All Products</button>
+
+  <div id="productContainer" class="product-grid"></div>
+
+  <script>
+    /* ------------------- PRODUCT DATA ------------------- */
+    const products = [
+      {
+        name: "Laptop",
+        category: "Electronics",
+        price: 45000,
+        inStock: true,
+        img: "https://i.pinimg.com/originals/73/8f/45/738f454d2d8386b990dec5ef623262a5.jpg"
+      },
+      {
+        name: "Smartphone",
+        category: "Electronics",
+        price: 25000,
+        inStock: true,
+        img: "https://s.yimg.com/uu/api/res/1.2/6tptIDiKpIIxEsSAHTrwJw--~B/aD0xMTAyO3c9MTk2MDtzbT0xO2FwcGlkPXl0YWNoeW9u/https://media.zenfs.com/en/techcrunch_350/da422d6fcb5de1bb7721c4bd56e8367d"
+      },
+      {
+        name: "Office Chair",
+        category: "Furniture",
+        price: 8000,
+        inStock: false,
+        img: "https://static.vecteezy.com/system/resources/thumbnails/027/564/783/small_2x/side-view-of-genuine-leather-office-chair-for-executive-officer-isolated-on-black-background-with-clipping-path-generative-ai-free-photo.jpg"
+      },
+      {
+        name: "Bottel",
+        category: "Kitchenware",
+        price: 2000,
+        inStock: true,
+        img: "https://i.pinimg.com/736x/9e/80/e9/9e80e9326ba1b344cc057e0446ac30ab.jpg"
+      },
+      {
+        name: "Sofa",
+        category: "Furniture",
+        price: 6000,
+        inStock: false,
+        img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc"
+      }
+    ];
+
+    /* ------------------- LOAD PRODUCTS ------------------- */
+    document.getElementById("loadBtn").addEventListener("click", () => {
+      const container = document.getElementById("productContainer");
+      container.innerHTML = "";
+
+      products.forEach(product => {
+        container.innerHTML += `
+          <div class="product-card ${product.inStock ? "" : "out-of-stock"}">
+
+            <img class="product-img"
+              src="${product.img}"
+              alt="${product.name}"
+              onerror="this.src='https://images.unsplash.com/photo-1503342217505-b0a15ec3261c'" />
+
+            <h3>${product.name}</h3>
+
+            <p><b>Category:</b> ${product.category}</p>
+            <p><b>Price:</b> ₹${product.price}</p>
+
+            <p><b>In Stock:</b>
+              <span class="${product.inStock ? "stock-yes" : "stock-no"}">
+                ${product.inStock ? "Yes" : "No"}
+              </span>
+            </p>
+          </div>
+        `;
+      });
+    });
+  </script>
+
+</body>
+</html>
